@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -239,9 +239,82 @@
     white-space:nowrap;
   }
 
+  /* ---------- landing pages: moldura de navegador que rola ---------- */
+  .site-pair{
+    display:grid;
+    grid-template-columns:16fr 9fr;
+    gap:6px;
+    align-items:stretch;
+  }
+  .site-pair.even{ grid-template-columns:1fr 1fr; }
+  .site-pair .side{ height:100%; object-fit:cover; }
+  .browser{
+    display:flex; flex-direction:column;
+    background:#0B0A08;
+    border:1px solid var(--line);
+  }
+  .browser-bar{
+    display:flex; align-items:center; gap:6px;
+    padding:9px 12px;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+  }
+  .browser-bar i{ width:8px; height:8px; border-radius:50%; background:var(--line); flex:none; }
+  .browser-bar span{ margin-left:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .browser-view{
+    position:relative;
+    flex:1;
+    aspect-ratio:16/10;
+    overflow:hidden;
+  }
+  .browser-view img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    object-position:50% 0%;
+    transition:object-position 1.2s ease;
+  }
+  .plate:hover .browser-view img{
+    object-position:50% 100%;
+    transition:object-position var(--dur, 12s) linear;
+  }
+  .browser-view::after{
+    content:'Passe o mouse para rolar ↓';
+    position:absolute; right:10px; bottom:10px;
+    padding:5px 9px;
+    background:rgba(20,18,15,.85);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.04em;
+    transition:opacity .3s;
+  }
+  .plate:hover .browser-view::after{ opacity:0; }
+  /* toque (celular): rolagem com o dedo dentro da moldura */
+  @media (hover:none){
+    .browser-view{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+    .browser-view img{ position:static; height:auto; }
+    .browser-view::after{ content:'Role dentro da página ↓'; position:sticky; float:right; margin:-34px 10px 10px 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .plate:hover .browser-view img{ transition:none; }
+  }
+
+  .case{
+    margin-top:12px;
+    max-width:72ch;
+    font-size:15px;
+    line-height:1.6;
+    color:#BDB5A4;
+  }
+
   @media (max-width:820px){
     .gallery{ grid-template-columns:1fr; }
     .plate.wide{ grid-column:span 1; }
+    .site-pair, .site-pair.even{ grid-template-columns:1fr; }
+    .browser-view{ aspect-ratio:4/5; }
     .intro{ grid-template-columns:1fr; }
     .frame .split.three{ grid-template-columns:1fr; }
     .label{ flex-wrap:wrap; }
@@ -334,8 +407,27 @@
   </section>
 
   <section class="gallery">
-    
-   
+
+    <div class="plate wide">
+      <div class="frame">
+        <div class="site-pair">
+          <div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Black November 3D Lab · landing page</span></div>
+            <div class="browser-view" style="--dur:16s">
+              <img src="assets/black-november-pagina.jpg" alt="Landing page completa da Black November 3D Lab: topo com logotipo em neon e contador do sorteio, ofertas de impressoras, simulador de sorteios, tabela de filamentos e impressoras, regras e lojas" loading="lazy">
+            </div>
+          </div>
+          <img class="side" src="assets/black-november-kv.jpg" alt="Key visual da campanha: logotipo Black November 3D Lab em letras 3D com neon azul e laranja" loading="lazy">
+        </div>
+      </div>
+      <div class="label">
+        <span class="num">01/09</span>
+        <span class="name">Black November 3D Lab</span>
+        <span class="cat">Direção de criação · Campanha · Landing page</span>
+      </div>
+      <p class="case">Campanha de Black November da 3D Lab, rede de impressão 3D com lojas em BH e SP e e-commerce. Criei o conceito visual em neon, a landing page com contador ao vivo para os sorteios semanais e um simulador que mostra ao cliente em quais sorteios a compra dele entra, além das peças de aquecimento para redes sociais.</p>
+    </div>
+
     <div class="plate wide">
       <div class="frame">
         <div class="split three">
@@ -346,20 +438,25 @@
       </div>
       
       <div class="label">
-        <span class="num">01/08</span>
+        <span class="num">02/09</span>
         <span class="name">Solitus Energia</span>
         <span class="cat">Identidade visual · Aplicações</span>
       </div>
     </div>
      <div class="plate wide">
       <div class="frame">
-        <div class="split two">
-          <img src="assets/surfe-01.jpg" alt="Landing page completa do webinar Fora da Rota, da Surfe Digital">
-          <img src="assets/surfe-02.jpg" alt="Banner de divulgação do webinar Fora da Rota com foto de Isa Mendes, CEO da Surfe Digital">
+        <div class="site-pair even">
+          <div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Surfe Digital · webinar Fora da Rota</span></div>
+            <div class="browser-view" style="--dur:12s">
+              <img src="assets/surfe-02.jpg" alt="Landing page completa do webinar Fora da Rota, da Surfe Digital, com apresentação, conteúdo do webinar, perfil de Isa Mendes e formulário de inscrição" loading="lazy">
+            </div>
+          </div>
+          <img class="side" src="assets/surfe-01.jpg" alt="Banner de divulgação do webinar Fora da Rota com foto de Isa Mendes, CEO da Surfe Digital" loading="lazy">
         </div>
       </div>
       <div class="label">
-        <span class="num">02/08</span>
+        <span class="num">03/09</span>
         <span class="name">Surfe Digital</span>
         <span class="cat">Direção de arte · Landing page</span>
       </div>
@@ -367,7 +464,7 @@
     <div class="plate">
       <div class="frame"><img src="assets/pandu.jpg" alt="Identidade visual da marca Pandu Comidinhas, aplicada sobre mesa com pratos de comida mineira"></div>
       <div class="label">
-        <span class="num">03/08</span>
+        <span class="num">04/09</span>
         <span class="name">Pandu</span>
         <span class="cat">Identidade visual · Comidinhas</span>
       </div>
@@ -376,7 +473,7 @@
     <div class="plate">
       <div class="frame"><img src="assets/bloome.jpg" alt="Embalagens da linha de cosméticos Bloomé sobre pedestais, com elementos florais ilustrados"></div>
       <div class="label">
-        <span class="num">04/08</span>
+        <span class="num">05/09</span>
         <span class="name">Bloomé Cosméticos</span>
         <span class="cat">Identidade visual · Embalagem</span>
       </div>
@@ -385,7 +482,7 @@
     <div class="plate">
       <div class="frame"><img src="assets/nathalia-tavares.jpg" alt="Logotipo de Nathália Tavares, fisioterapia e acupuntura, com ilustração de flor de lótus e mão"></div>
       <div class="label">
-        <span class="num">05/08</span>
+        <span class="num">06/09</span>
         <span class="name">Nathália Tavares</span>
         <span class="cat">Identidade visual · Saúde</span>
       </div>
@@ -394,7 +491,7 @@
     <div class="plate">
       <div class="frame"><img src="assets/lua-bonita.jpg" alt="Embalagem de pão de queijo Lua Bonita sobre bancada de cozinha"></div>
       <div class="label">
-        <span class="num">06/08</span>
+        <span class="num">07/09</span>
         <span class="name">Lua Bonita</span>
         <span class="cat">Identidade visual · Embalagem</span>
       </div>
@@ -408,7 +505,7 @@
         </div>
       </div>
       <div class="label">
-        <span class="num">07/08</span>
+        <span class="num">08/09</span>
         <span class="name">Afeto Projetos Culturais</span>
         <span class="cat">Identidade visual · Manual de marca</span>
       </div>
@@ -422,7 +519,7 @@
         </div>
       </div>
       <div class="label">
-        <span class="num">08/08</span>
+        <span class="num">09/09</span>
         <span class="name">Mariana Albuquerque</span>
         <span class="cat">Identidade visual · Campanha política</span>
       </div>
