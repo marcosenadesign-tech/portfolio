@@ -302,6 +302,49 @@
     .plate:hover .browser-view img{ transition:none; }
   }
 
+  /* ---------- case Cyber Week ---------- */
+  .cw-videos{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:6px;
+  }
+  .cw-videos figure{ position:relative; background:#000; }
+  .cw-videos video{ display:block; width:100%; aspect-ratio:9/16; object-fit:cover; }
+  .cw-videos figcaption, .cw-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.04em;
+    color:var(--muted);
+  }
+  .cw-videos figure{ min-width:0; }
+  .cw-videos figcaption{ padding:8px 2px 2px; background:var(--ink-2); }
+  /* stories: um por vez, arrastando para o lado, como no Instagram */
+  .stories-viewer{
+    display:flex;
+    aspect-ratio:9/16;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  .stories-viewer::-webkit-scrollbar{ display:none; }
+  .stories-viewer img{ flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align:start; }
+  .cw-label{ display:flex; justify-content:space-between; margin-top:4px; }
+  .cw-label span{ color:var(--accent); }
+  .strip{
+    display:flex; gap:6px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:thin;
+    scrollbar-color:var(--line) transparent;
+    padding-bottom:6px;
+  }
+  .strip img{ flex:0 0 auto; width:auto; scroll-snap-align:start; }
+  .strip{ margin-top:8px; }
+  .strip-carrossel img{ height:260px; }
+  .cw-icons{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  .cw-icons img{ width:52px; height:52px; border-radius:50%; }
+  .cw-icons .cw-label{ margin:0 0 0 8px; }
+
   .case{
     margin-top:12px;
     max-width:72ch;
@@ -315,6 +358,7 @@
     .plate.wide{ grid-column:span 1; }
     .site-pair, .site-pair.even{ grid-template-columns:1fr; }
     .browser-view{ aspect-ratio:4/5; }
+    .strip-carrossel img{ height:200px; }
     .intro{ grid-template-columns:1fr; }
     .frame .split.three{ grid-template-columns:1fr; }
     .label{ flex-wrap:wrap; }
@@ -421,11 +465,65 @@
         </div>
       </div>
       <div class="label">
-        <span class="num">01/09</span>
+        <span class="num">01/10</span>
         <span class="name">Black November 3D Lab</span>
         <span class="cat">Direção de criação · Campanha · Landing page</span>
       </div>
       <p class="case">Campanha de Black November da 3D Lab, rede de impressão 3D com lojas em BH e SP e e-commerce. Criei o conceito visual em neon, a landing page com contador ao vivo para os sorteios semanais e um simulador que mostra ao cliente em quais sorteios a compra dele entra, além das peças de aquecimento para redes sociais.</p>
+    </div>
+
+    <div class="plate wide">
+      <div class="frame">
+        <div class="cw-videos">
+          <figure>
+            <video src="assets/cyber-transicao.mp4" poster="assets/cyber-transicao.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animação de transição: a identidade Black November é encerrada por um terminal que invade o sistema e revela a Cyber Week"></video>
+            <figcaption>Transição Black → Cyber</figcaption>
+          </figure>
+          <figure>
+            <video src="assets/cyber-tv-loja.mp4" poster="assets/cyber-tv-loja.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo vertical para as TVs das lojas, com as ofertas aparecendo em janelas de terminal"></video>
+            <figcaption>Vídeo para as TVs das lojas</figcaption>
+          </figure>
+          <figure>
+            <div class="stories-viewer">
+              <img src="assets/cyber-story-01.jpg" alt="Story de abertura da Cyber Week" loading="lazy">
+              <img src="assets/cyber-story-02.jpg" alt="Story da SparkX i7 em janela de terminal" loading="lazy">
+              <img src="assets/cyber-story-03.jpg" alt="Story da Bambu Lab A1 Mini Combo" loading="lazy">
+              <img src="assets/cyber-story-04.jpg" alt="Story do PLA Premium" loading="lazy">
+              <img src="assets/cyber-story-05.jpg" alt="Story do ABS Premium" loading="lazy">
+              <img src="assets/cyber-story-06.jpg" alt="Story do PLA Silk" loading="lazy">
+              <img src="assets/cyber-story-07.jpg" alt="Story da SparkX i7 Combo" loading="lazy">
+              <img src="assets/cyber-story-08.jpg" alt="Story de encerramento" loading="lazy">
+            </div>
+            <figcaption class="cw-label">Stories · 8 telas <span>arraste →</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="cw-label" style="margin-top:14px;">Carrossel do Instagram · 7 cards <span>arraste →</span></div>
+        <div class="strip strip-carrossel">
+          <img src="assets/cyber-carrossel-01.jpg" alt="Capa do carrossel: Cyber Week carregada em uma janela de terminal" loading="lazy">
+          <img src="assets/cyber-carrossel-02.jpg" alt="Card da SparkX i7" loading="lazy">
+          <img src="assets/cyber-carrossel-03.jpg" alt="Card da Bambu Lab A1 Mini Combo" loading="lazy">
+          <img src="assets/cyber-carrossel-04.jpg" alt="Card do filamento PLA Premium" loading="lazy">
+          <img src="assets/cyber-carrossel-05.jpg" alt="Card do filamento ABS Premium" loading="lazy">
+          <img src="assets/cyber-carrossel-06.jpg" alt="Card do filamento PLA Silk" loading="lazy">
+          <img src="assets/cyber-carrossel-07.jpg" alt="Card de encerramento do carrossel" loading="lazy">
+        </div>
+        <div class="cw-icons" aria-label="Capas de destaques do Instagram">
+          <img src="assets/cyber-destaque-01.jpg" alt="Ícone de destaque Dúvidas" loading="lazy">
+          <img src="assets/cyber-destaque-02.jpg" alt="Ícone de destaque Horários" loading="lazy">
+          <img src="assets/cyber-destaque-03.jpg" alt="Ícone de destaque Lojas" loading="lazy">
+          <img src="assets/cyber-destaque-04.jpg" alt="Ícone de destaque Novidades" loading="lazy">
+          <img src="assets/cyber-destaque-05.jpg" alt="Ícone de destaque Promoções" loading="lazy">
+          <img src="assets/cyber-destaque-06.jpg" alt="Ícone de destaque São Paulo" loading="lazy">
+          <span class="cw-label">Capas de destaques do Instagram</span>
+        </div>
+      </div>
+      <div class="label">
+        <span class="num">02/10</span>
+        <span class="name">Cyber Week 3D Lab</span>
+        <span class="cat">Direção de criação · Motion · Social</span>
+      </div>
+      <p class="case">Continuação da Black November: a campanha "invade o sistema" e troca o neon pela estética de terminal, com janelas de código, verde fósforo e glitch. Fiz a animação de transição entre as duas campanhas, o vídeo para as TVs das lojas, o carrossel, os stories e as capas de destaques do Instagram.</p>
     </div>
 
     <div class="plate wide">
@@ -438,7 +536,7 @@
       </div>
       
       <div class="label">
-        <span class="num">02/09</span>
+        <span class="num">03/10</span>
         <span class="name">Solitus Energia</span>
         <span class="cat">Identidade visual · Aplicações</span>
       </div>
@@ -456,7 +554,7 @@
         </div>
       </div>
       <div class="label">
-        <span class="num">03/09</span>
+        <span class="num">04/10</span>
         <span class="name">Surfe Digital</span>
         <span class="cat">Direção de arte · Landing page</span>
       </div>
@@ -464,7 +562,7 @@
     <div class="plate">
       <div class="frame"><img src="assets/pandu.jpg" alt="Identidade visual da marca Pandu Comidinhas, aplicada sobre mesa com pratos de comida mineira"></div>
       <div class="label">
-        <span class="num">04/09</span>
+        <span class="num">05/10</span>
         <span class="name">Pandu</span>
         <span class="cat">Identidade visual · Comidinhas</span>
       </div>
@@ -473,7 +571,7 @@
     <div class="plate">
       <div class="frame"><img src="assets/bloome.jpg" alt="Embalagens da linha de cosméticos Bloomé sobre pedestais, com elementos florais ilustrados"></div>
       <div class="label">
-        <span class="num">05/09</span>
+        <span class="num">06/10</span>
         <span class="name">Bloomé Cosméticos</span>
         <span class="cat">Identidade visual · Embalagem</span>
       </div>
@@ -482,7 +580,7 @@
     <div class="plate">
       <div class="frame"><img src="assets/nathalia-tavares.jpg" alt="Logotipo de Nathália Tavares, fisioterapia e acupuntura, com ilustração de flor de lótus e mão"></div>
       <div class="label">
-        <span class="num">06/09</span>
+        <span class="num">07/10</span>
         <span class="name">Nathália Tavares</span>
         <span class="cat">Identidade visual · Saúde</span>
       </div>
@@ -491,7 +589,7 @@
     <div class="plate">
       <div class="frame"><img src="assets/lua-bonita.jpg" alt="Embalagem de pão de queijo Lua Bonita sobre bancada de cozinha"></div>
       <div class="label">
-        <span class="num">07/09</span>
+        <span class="num">08/10</span>
         <span class="name">Lua Bonita</span>
         <span class="cat">Identidade visual · Embalagem</span>
       </div>
@@ -505,7 +603,7 @@
         </div>
       </div>
       <div class="label">
-        <span class="num">08/09</span>
+        <span class="num">09/10</span>
         <span class="name">Afeto Projetos Culturais</span>
         <span class="cat">Identidade visual · Manual de marca</span>
       </div>
@@ -519,7 +617,7 @@
         </div>
       </div>
       <div class="label">
-        <span class="num">09/09</span>
+        <span class="num">10/10</span>
         <span class="name">Mariana Albuquerque</span>
         <span class="cat">Identidade visual · Campanha política</span>
       </div>
